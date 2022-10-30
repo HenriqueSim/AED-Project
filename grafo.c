@@ -7,10 +7,10 @@
 #include "dict.h"
 #include "operations.h"
 #include "LinkedList.h"
+#include "path_finder"
 
 struct _Graph{
     int V;
-    int E;
     LinkedList **adj;
 };
 
@@ -41,7 +41,6 @@ Graph *GRAPHinit(int V)
 	int v;
 	Graph *G = (Graph*) malloc(sizeof(struct graph));
 	G->V = V;
-	G->E = 0;
 	G->adj = (link **) malloc(V * sizeof(link*));
 	for (v = 0; v < V; v++)
 		G->adj[v] =initLinkedList();
@@ -66,31 +65,37 @@ void GRAPHfree(Graph *G)
 
 }
 
-void verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int last_cost)
+Graph *verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int last_cost, Graph G)
 {
 	Node *n1, *n2;
-	for(i=0;i<n_words - 1;i++){
-		for(j=i+1;j<n_words;j++){
-			if (((wt = cost(arr_pal[i], arr_pal[j],wrd_sz)) <= max_cost) && (cost>last_cost)){
-				n1->v = i;
-				n2->v = j;
-				n1->wt = wt;
-				n2->wt = wt; 
-				GRAPHinsertE(Graph *G, Node *n1, Node *n2);
+	if(last_cost == 0)
+		G = GRAPHinit(n_words);
+	else {
+		for(i=0;i<n_words - 1;i++){
+			for(j=i+1;j<n_words;j++){
+				if (((wt = cost(arr_pal[i], arr_pal[j],wrd_sz)) <= max_cost) && (cost>last_cost)){
+					n1->v = i;
+					n2->v = j;
+					n1->wt = wt;
+					n2->wt = wt; 
+					GRAPHinsertE(G, n1, n2);
+				}
 			}
 		}
 	} 
-	return;
+	return G;
 }
-
-
 
 /*Creating Graph*/
 
-void main_Graph(int wrd_sz,  t_header *arr_head, int max_cost, int last_cost)
+void main_Graph(int wrd_sz,  t_header *arr_head, int max_cost, int last_cost, int word_pos)
 {
+
 	
-	verCreation(arr_head->n_palavras, max_cost, wrd_sz, arr_head->array_pal, last_cost);
+
+	G = verCreation(arr_head->n_palavras, max_cost, wrd_sz, arr_head->array_pal, last_cost);
+
+	path_finder();
 	
 
 

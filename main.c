@@ -18,7 +18,6 @@
 #include "operations.h"
 #include "grafo.h"
 
-O joao é gay;
 
 
 int main(int argc, char *argv[])
