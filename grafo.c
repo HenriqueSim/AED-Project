@@ -66,9 +66,11 @@ void GRAPHfree(Graph *G)
 
 }
 
-void verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int last_cost)
+Graph *verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int last_cost)
 {
 	Node *n1, *n2;
+	Graph *graph;
+	graph = GRAPHinit(n_words);
 	for(i=0;i<n_words - 1;i++){
 		for(j=i+1;j<n_words;j++){
 			if (((wt = cost(arr_pal[i], arr_pal[j],wrd_sz)) <= max_cost) && (cost>last_cost)){
@@ -80,7 +82,7 @@ void verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int last
 			}
 		}
 	} 
-	return;
+	return graph;
 }
 
 
@@ -91,10 +93,6 @@ void main_Graph(int wrd_sz,  t_header *arr_head, int max_cost, int last_cost)
 {
 	
 	verCreation(arr_head->n_palavras, max_cost, wrd_sz, arr_head->array_pal, last_cost);
-	
-
-
-
 
 
 }
