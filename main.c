@@ -18,8 +18,6 @@
 #include "operations.h"
 #include "grafo.h"
 
-
-
 int main(int argc, char *argv[])
 {
 	char *nome_stat; 

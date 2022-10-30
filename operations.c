@@ -12,6 +12,7 @@
 
 #include "dict.h"
 #include "operations.h"
+#include "grafo.h"
 
 
 
@@ -29,22 +30,6 @@ int ver_nome_prob (char *nome_prob)
     }
     return 1;
 }
-
-
-
-void problem_1 (char* word1, FILE *fp, t_header **head)
-{
-    int i=0;
-    i = strlen (word1)-1;
-    fprintf(fp, "%s %d\n", word1, head[i]->n_palavras);
-}
-
-void problem_2 (char *word1, char *word2, int word_positions[], FILE*fp)
-{
-    fprintf(fp, "%s %d\n", word1, word_positions[0]);
-    fprintf(fp, "%s %d\n", word2, word_positions[1]);
-}
-
 
 void fake_problem(char *word1,char *word2,int mode, FILE *fp)
 {
@@ -64,7 +49,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     
     char word1[100], word2[100];
     int mode=0, i=0, word_positions[2], f_prob = 0;
-    int *q_cmp_done;
+    int *last_cost;
     Graph **G;
 
     G_arr = (Graph **) malloc(sizeof(Graph) * 100);
@@ -72,34 +57,34 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     word1[0]='\0';
     word2[0]='\0';
 
-    q_cmp_done = (int*)malloc(sizeof(int)*100);
+    last_cost = (int*)malloc(sizeof(int)*100);
 
     for (i=0;i<100;i++)
-        q_cmp_done[i]= 0;
+        last_cost[i]= -1;
 
     if (head == NULL){
         f_prob = 1; }
 
-        while(fscanf(fpIn,"%s %s %d",word1,word2,&mode) == 3 ){
-            if (f_prob == 1) 
-                fake_problem(word1, word2, mode, fpOut);
-            else{
-                i=strlen(word1) - 1;
-                if (q_cmp_done[i] == 0){                //Se ainda não foi ordenado temos de ordenar
-                    qsort(head[i]->array_pal, head[i]->n_palavras, sizeof(char *), cmpstringp);
-                    q_cmp_done[i]=1;
-                }
-                word_positions[0] = belong_dict(head[i]->array_pal, word1, 0, head[i]->n_palavras -1); //verificar se pertence ao dicionário, se sim guardar posições
-                word_positions[1] = belong_dict(head[i]->array_pal, word2, 0, head[i]->n_palavras -1);
-                if ((word_positions[0] == -1 )||( word_positions[1] == -1))
-                    fake_problem(word1, word2, mode, fpOut);
-                else{
-                    main_Graph(i+1, head[i], mode, last_cost, word_positions, G);
-                }
+    while(fscanf(fpIn,"%s %s %d",word1,word2,&mode) == 3 ){
+        if (f_prob == 1) 
+            fake_problem(word1, word2, mode, fpOut);
+        else{
+            i=strlen(word1) - 1;
+            if (last_cost[i] == -1){                //Se ainda não foi ordenado temos de ordenar
+                qsort(head[i]->array_pal, head[i]->n_palavras, sizeof(char *), cmpstringp);
+                last_cost[i]=0;
+
             }
-        fprintf(fpOut, "\n");
+            word_positions[0] = belong_dict(head[i]->array_pal, word1, 0, head[i]->n_palavras -1); //verificar se pertence ao dicionário, se sim guardar posições
+            word_positions[1] = belong_dict(head[i]->array_pal, word2, 0, head[i]->n_palavras -1);
+            if ((word_positions[0] == -1 )||( word_positions[1] == -1))
+                fake_problem(word1, word2, mode, fpOut);
+            main_Graph(i+1,  head[i], mode, last_cost[i]);
+            last_cost[i] = mode;
         }
-    free (q_cmp_done);
+    fprintf(fpOut, "\n");
+    }
+    free (last_cost);
     for(i=0;i<100;i++){
         if(G[i] != NULL)
             GRAPHfree(G[i]);
