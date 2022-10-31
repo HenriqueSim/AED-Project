@@ -37,7 +37,7 @@ Graph *GRAPHinit(int V)
 	int v;
 	Graph *G = (Graph*) malloc(sizeof(struct graph));
 	G->V = V;
-	G->adj = (link **) malloc(V * sizeof(link*));
+	G->adj = (LinkedList **) malloc(V * sizeof(LinkedList*));
 	for (v = 0; v < V; v++)
 		G->adj[v] = initLinkedList();
 	return G;
@@ -58,6 +58,7 @@ void GRAPHfree(Graph *G)
 	V = G->V;
 	for (v = 0; v < V; v++)
 		freeLinkedList(G->adj[v], free);
+	free (G);
 
 }
 

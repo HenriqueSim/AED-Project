@@ -2,9 +2,6 @@
 /******************************************************************************
  *
  * File Name: heap.h
- *	      (c) 2010 AED
- * Author:    AED team
- * Revision:  v2.3 ACR
  * NAME
  *     heap.h - prototypes
  *

@@ -35,7 +35,7 @@ int ver_nome_prob (char *nome_prob)
 
 void fake_problem(char *word1,char *word2,int mode, FILE *fp)
 {
-    fprintf(fp, "%s %s %d\n", word1, word2, mode);
+    fprintf(fp, "%s %d \n %s\n", word1, -1, word2);
     return;
 }
 
@@ -52,9 +52,10 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     char word1[100], word2[100];
     int mode=0, i=0, word_positions[2], f_prob = 0;
     int *last_cost;
+    int *st,*wt;
     Graph **G;
 
-    G_arr = (Graph **) malloc(sizeof(Graph) * 100);
+    G = (Graph **) malloc(sizeof(Graph) * 100);
 
     
     word1[0]='\0';
@@ -85,7 +86,10 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             mode = mode * mode;
             main_Graph(i+1,  head[i], mode, last_cost[i], G[i]);
             last_cost[i] = mode;
-            Path_Finder(G[i], word_postiion[0], word_position[1]); 
+            st = (int*)malloc(sizeof(int)*(G->V));
+            wt = (int*)malloc(sizeof(int)*(G->V));
+            Path_Finder(G[i], word_postiion[0], word_position[1], &st, &wt);
+            Print_Path (word_position[0], word_position[1], st, wt, head[i]->array_pal, fpOut); 
         }
     fprintf(fpOut, "\n");
     }

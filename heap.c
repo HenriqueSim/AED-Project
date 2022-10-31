@@ -99,13 +99,12 @@ void FixUp(Heap * h, int k)
 
 void FixDown(Heap * h, int k)
 {
-  int j;
+  int j;                    //indice de nó descendente (Child)
   Item t;
 
   while ((2 * k + 1) < h->n_elements) {
     j = 2 * k + 1;
-    if (((j + 1) < h->n_elements) &&
-        (h->less) (h->heapdata[j], h->heapdata[j + 1])) {
+    if (((j + 1) < h->n_elements) && (h->less) (h->heapdata[j], h->heapdata[j + 1])) {
       /* second offspring is greater */
       j++;
     }
@@ -179,8 +178,8 @@ void FreeHeap(Heap *h)
    ****************************************************/
    int i;
 
-   for (i = 0; i < h->n_elements; i++)
-      free(h->heapdata[i]);
+   /*for (i = 0; i < h->n_elements; i++)
+      free(h->heapdata[i]); */
 
    free(h->heapdata);
    free(h);
@@ -262,13 +261,13 @@ void Modify(Heap * h, int index, Item newvalue)
   /* Compares new value  with the value of the element to substitute */
   if ((h->less) (newvalue, h->heapdata[index])) {
     /* If smaller, reconstruct heap with function FixDown */
-    free(h->heapdata[index]);
+   /* free(h->heapdata[index]); */
     h->heapdata[index] = newvalue;
     FixDown(h, index);
   }
   else {
     /* If greater, reconstruct heap using the function FixUp */
-    free(h->heapdata[index]);
+   /* free(h->heapdata[index]); */
     h->heapdata[index] = newvalue;
     FixUp(h, index);
   }
@@ -298,7 +297,7 @@ Item RemoveMax(Heap * h)
     t = (h->heapdata)[0];
     (h->heapdata)[0] = (h->heapdata)[h->n_elements - 1];
     (h->heapdata)[h->n_elements - 1] = t;
-    free(h->heapdata[h->n_elements - 1]);
+    /*free(h->heapdata[h->n_elements - 1]);*/
     h->n_elements--;
     FixDown(h, 0);
     return t;
