@@ -8,12 +8,53 @@
 #include "operations.h"
 #include "LinkedList.h"
 
-#define P (wt[v] + t->wt)
-#define mawxWT 1000
+#define P (wt[v] + ((Node*)(t->this))->wt)
+#define mawxWT 100000000
+
+struct _elem{
+    int v;
+};
+
+void Path_Finder(Graph *G, int s, int e)
+{
+	int v, w; 
+	LinkedList *t, *elem;
+	int *st,*wt;
+	Heap *H;
+
+	H = NewHeap(G->V, less);
+	st = (int*)malloc(sizeof(int)*(G->V));
+	wt = (int*)malloc(sizeof(int)*(G->V));	
+	for (v = 0; v < G->V; v++){
+		st[v] = -1;
+		wt[v] = maxWT;
+		Insert(H, );
+	}
+	wt[s] = 0;
+	Modify(H, s, );
+	while (!isemptyHeap(H))||(v != e){
+		if (wt[v = RemoveMax(H)] != maxWT){
+			for (t = G->adj[v]; t != NULL; t = t->next){
+				if (wt[w = ((Node *)(t->this))->v] > P){
+					wt[w] = P;
+					Modify(w);
+					st[w] = v;
+				}
+			}
+		}
+	}
+	Print_Path(st,wt);
+	free (st);
+	free(wt);
+}
+
+
+void Print_Path(int st[], int wt[], char **head)
+{
 
 
 
-
+}
 
 
 int lessWeight (Item t1, Item t2)
@@ -24,38 +65,4 @@ int lessWeight (Item t1, Item t2)
 	return 0;
 
 
-}
-
-
-
-
-
-
-
-
-
-void Path_Finder(Graph *G, int s, int st[], double wt[], int wrd_sz)
-{
-	int v, w; 
-	LinkedList *t;
-	Heap *H;
-	H = NewHeap(G->V, less);
-	for (v = 0; v < G->V; v++){
-		st[v] = -1;
-		wt[v] = maxWT;
-		Insert(H, G->adj[wrd_sz]);
-	}
-	wt[s] = 0.0;
-	Modify(H, s, );
-	while (!isemptyHeap(H)){
-		if (wt[v = RemoveMax(H)] != maxWT){
-			for (t = G->adj[v]; t != NULL; t = t->next){
-				if (wt[w = t->v] > P){
-					wt[w] = P;
-					Modify(w);
-					st[w] = v;
-				}
-			}
-		}
-	}
 }

@@ -15,11 +15,6 @@ struct _Graph{
     LinkedList **adj;
 };
 
-struct _Edge{
-    int v1;
-    int w;
-};
-
 struct _Node{
     int v;
     int wt;

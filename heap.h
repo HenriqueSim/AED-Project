@@ -37,8 +37,6 @@ Item RemoveMax(Heap * h);
 
 Item GetIndex(Heap * h, int index);
 
-int PrintHeap(Heap * h);
-
 void CleanHeap(Heap * h);
 
 int VerifyHeap(Heap * h);

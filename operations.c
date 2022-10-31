@@ -85,7 +85,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             mode = mode * mode;
             main_Graph(i+1,  head[i], mode, last_cost[i], G[i]);
             last_cost[i] = mode;
-            Path_Finder(G[i], int s, int st[], double wt[]); 
+            Path_Finder(G[i], word_postiion[0], word_position[1]); 
         }
     fprintf(fpOut, "\n");
     }

@@ -12,7 +12,7 @@
 
 
 /* Types of structures*/
-
+typedef struct _elem elem;
 
 /* Funtion Headers fo grafo file*/
 

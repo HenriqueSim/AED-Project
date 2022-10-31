@@ -30,56 +30,11 @@
 struct _heap {
   int (*less) (Item, Item);     /* Surprise! this field is a function pointer
                                  * to elements in the heap. */
-                                /* So is this one!! */
   int n_elements;               /* # elements in heap */
   int size;                     /* max size of the heap. */
   Item *heapdata;               /* An array of Items. */
 };
 
-void (*PrintItem) (Item);
-
-/******************************************************************************
- * PrintHeap()
- *
- * Arguments: h - pointer to heap structure
- * Returns: void
- * Side-Effects: none
- *
- * Description: auxiliary function to print heap content
- *
- *****************************************************************************/
-
-/*int PrintHeap(Heap * h)
-{
-    int i;
-
-    if (h->n_elements == 0) {
-        printf("Heap empty.\n");
-        return 0;
-    }
-    printf("\n");
-    for (i = 0; i < h->n_elements; i++)
-        printf("+----------");
-    printf("+\n");
-    for (i = 0; i < h->n_elements; i++)
-        printf("|   %3d    ", i);
-    printf("|\n");
-    for (i = 0; i < h->n_elements; i++)
-        printf("+----------");
-    printf("+\n");
-    for (i = 0; i < h->n_elements; i++) {
-        printf("| ");
-        h->print(h->heapdata[i]);
-        printf(" ");
-    }
-    printf("|\n");
-    for (i = 0; i < h->n_elements; i++)
-        printf("+----------");
-    printf("+\n");
-
-    return h->n_elements;
-}
-*/
 
 
 /******************************************************************************
