@@ -9,24 +9,50 @@
 #include "LinkedList.h"
 
 #define P (wt[v] + t->wt)
+#define mawxWT 1000
 
-void Path_Finder(Graph *G, int s, int st[], double wt[])
+
+
+
+
+
+int lessWeight (Item t1, Item t2)
 {
-	int v, w; link *t;
-	PQinit(G->V);
+
+	if (((Node *)t1)->wt < ((Node *)t2)->wt)
+		return 1 ;
+	return 0;
+
+
+}
+
+
+
+
+
+
+
+
+
+void Path_Finder(Graph *G, int s, int st[], double wt[], int wrd_sz)
+{
+	int v, w; 
+	LinkedList *t;
+	Heap *H;
+	H = NewHeap(G->V, less);
 	for (v = 0; v < G->V; v++){
 		st[v] = -1;
 		wt[v] = maxWT;
-		PQinsert(v);
+		Insert(H, G->adj[wrd_sz]);
 	}
 	wt[s] = 0.0;
-	PQdec(s);
-	while (!PQempty()){
-		if (wt[v = PQdelmin()] != maxWT){
+	Modify(H, s, );
+	while (!isemptyHeap(H)){
+		if (wt[v = RemoveMax(H)] != maxWT){
 			for (t = G->adj[v]; t != NULL; t = t->next){
 				if (wt[w = t->v] > P){
 					wt[w] = P;
-					PQdec(w);
+					Modify(w);
 					st[w] = v;
 				}
 			}

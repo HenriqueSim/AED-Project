@@ -13,6 +13,8 @@
 #include "dict.h"
 #include "operations.h"
 #include "grafo.h"
+#include "Item.h"
+#include "Path_Finder.h"
 
 
 
@@ -53,6 +55,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     Graph **G;
 
     G_arr = (Graph **) malloc(sizeof(Graph) * 100);
+
     
     word1[0]='\0';
     word2[0]='\0';
@@ -79,16 +82,19 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             word_positions[1] = belong_dict(head[i]->array_pal, word2, 0, head[i]->n_palavras -1);
             if ((word_positions[0] == -1 )||( word_positions[1] == -1))
                 fake_problem(word1, word2, mode, fpOut);
-            main_Graph(i+1,  head[i], mode, last_cost[i]);
+            mode = mode * mode;
+            main_Graph(i+1,  head[i], mode, last_cost[i], G[i]);
             last_cost[i] = mode;
+            Path_Finder(G[i], int s, int st[], double wt[]); 
         }
     fprintf(fpOut, "\n");
     }
-    free (last_cost);
+    
     for(i=0;i<100;i++){
-        if(G[i] != NULL)
+        if(last_cost[i] > 0)
             GRAPHfree(G[i]);
     }
+    free (last_cost);
 return;
 }
 
