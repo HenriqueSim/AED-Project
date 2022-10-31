@@ -7,8 +7,9 @@
 #include "dict.h"
 #include "operations.h"
 #include "LinkedList.h"
-#include "path_finder"
+#include "Path_Finder.h"
 #include "Item.h"
+#include "grafo.h"
 
 struct _Graph{
     int V;

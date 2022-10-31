@@ -7,6 +7,8 @@
 #include "dict.h"
 #include "operations.h"
 #include "LinkedList.h"
+#include "grafo.h"
+#include "Path_Finder.h"
 
 #define P (wt[v] + ((Node*)(t->this))->wt)
 #define maxWT 100000000
@@ -41,7 +43,7 @@ void Path_Finder(Graph *G, int s, int e, int st[], int wt[])
 		Insert(H, (Item)&fakeElem[v]);
 	}
 	wt[s] = 0;
-	Modify(H, s, );
+	Modify(H, s, (Item)&fakeElem[s]);
 	while ((!isemptyHeap(H))||(v != e)){
 		v = ((elem*)RemoveMax(H))->v;
 		if (wt[v] != maxWT){
@@ -64,9 +66,14 @@ void Print_Path(int s, int e, int st[], int wt[], char **arr_pal, FILE *fpOut)
 	LinkedList *p, *aux;
 	int i;
 
+	if (st[e] == -1 ){
+		fake_problem(arr_pal[s],arr_pal[e], fpOut);
+	}
+
 	p = initLinkedList();
 	p = insertUnsortedLinkedList(p, (Item)e);
 	i = e;
+
 	while (st[i] != s){
 		p = insertUnsortedLinkedList(p, (Item) st[i]);
 		i = st[i];

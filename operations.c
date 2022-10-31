@@ -33,7 +33,7 @@ int ver_nome_prob (char *nome_prob)
     return 1;
 }
 
-void fake_problem(char *word1,char *word2,int mode, FILE *fp)
+void fake_problem(char *word1,char *word2, FILE *fp)
 {
     fprintf(fp, "%s %d \n %s\n", word1, -1, word2);
     return;
@@ -71,7 +71,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
 
     while(fscanf(fpIn,"%s %s %d",word1,word2,&mode) == 3 ){
         if (f_prob == 1) 
-            fake_problem(word1, word2, mode, fpOut);
+            fake_problem(word1, word2, fpOut);
         else{
             i=strlen(word1) - 1;
             if (last_cost[i] == -1){                //Se ainda não foi ordenado temos de ordenar
@@ -82,7 +82,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             word_positions[0] = belong_dict(head[i]->array_pal, word1, 0, head[i]->n_palavras -1); //verificar se pertence ao dicionário, se sim guardar posições
             word_positions[1] = belong_dict(head[i]->array_pal, word2, 0, head[i]->n_palavras -1);
             if ((word_positions[0] == -1 )||( word_positions[1] == -1))
-                fake_problem(word1, word2, mode, fpOut);
+                fake_problem(word1, word2, fpOut);
             mode = mode * mode;
             main_Graph(i+1,  head[i], mode, last_cost[i], G[i]);
             last_cost[i] = mode;
