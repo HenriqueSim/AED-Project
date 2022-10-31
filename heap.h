@@ -15,6 +15,8 @@
  * DIAGNOSTICS
  *
  *****************************************************************************/
+#ifndef _HEAP_H
+#define _HEAP_H
 
 #include "Item.h"
 
@@ -44,3 +46,5 @@ void Heapify(Heap * h);
 
 int isemptyHeap(Heap *h);
 
+
+#endif

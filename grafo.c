@@ -36,7 +36,7 @@ int cost(char *word1,char *word2, int wrd_sz)
 Graph *GRAPHinit(int V)
 {
 	int v;
-	Graph *G = (Graph*) malloc(sizeof(struct graph));
+	Graph *G = (Graph*) malloc(sizeof(Graph));
 	G->V = V;
 	G->adj = (LinkedList **) malloc(V * sizeof(LinkedList*));
 	for (v = 0; v < V; v++)

@@ -15,6 +15,7 @@
 
 /* Types of structures*/
 typedef struct _elem elem;
+typedef struct _Graph Graph;
 
 /* Funtion Headers fo grafo file*/
 void Path_Finder(Graph *G, int s, int e, int st[], int wt[]);

@@ -45,7 +45,7 @@
 #define LinkedListHeader
 
 /* Header file for the definition of the Item type */
-#include "defs.h"
+#include "Item.h"
 
 /*
  *  Data type: LinkedList

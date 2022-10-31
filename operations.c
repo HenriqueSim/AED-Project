@@ -50,12 +50,12 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
 {   
     
     char word1[100], word2[100];
-    int mode=0, i=0, word_positions[2], f_prob = 0;
+    int mode=0, i=0, word_positions[2], f_prob = 0,v;
     int *last_cost;
     int *st,*wt;
     Graph **G;
 
-    G = (Graph **) malloc(sizeof(Graph) * 100);
+    G = (Graph **) malloc(sizeof(Graph*) * 100);
 
     
     word1[0]='\0';
@@ -84,13 +84,16 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             if ((word_positions[0] == -1 )||( word_positions[1] == -1))
                 fake_problem(word1, word2, fpOut);
             mode = mode * mode;
-            main_Graph(i+1,  head[i], mode, last_cost[i], G[i]);
+            main_Graph(i+1, head[i], mode, last_cost[i], G[i]);
             last_cost[i] = mode;
-            st = (int*)malloc(sizeof(int)*(G->V));
-            wt = (int*)malloc(sizeof(int)*(G->V));
-            Path_Finder(G[i], word_postiion[0], word_position[1], &st, &wt);
-            Print_Path (word_position[0], word_position[1], st, wt, head[i]->array_pal, fpOut); 
+            v = G[i]->V;
+            st = (int*)malloc(sizeof(int)*v);
+            wt = (int*)malloc(sizeof(int)*v);
+            Path_Finder(G[i], word_positions[0], word_positions[1], st, wt);
+            Print_Path (word_positions[0], word_positions[1], st, wt, head[i]->array_pal, fpOut); 
         }
+    free (st);
+    free(wt);
     fprintf(fpOut, "\n");
     }
     
