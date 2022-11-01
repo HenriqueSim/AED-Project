@@ -18,7 +18,7 @@ typedef struct _path path;
 
 
 /* Funtion Headers fo grafo file*/
-void Path_Finder(Graph *G, int s, int e, int st[], int wt[]);
+void Path_Finder(Graph *G, int s, int e, int st[], int wt[], int max_cost);
 void Print_Path(int s, int e, int st[], int wt, char **arr_pal, FILE *fpOut);
 int lessPrio (Item t1, Item t2);
 

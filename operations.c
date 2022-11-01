@@ -35,7 +35,6 @@ int ver_nome_prob (char *nome_prob)
 
 void fake_problem(char *word1,char *word2, FILE *fp)
 {
-    printf("%s -1 \n%s\n", word1, word2);
     fprintf(fp, "%s -1 \n%s\n", word1, word2);
 
     return;
@@ -72,7 +71,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
         f_prob = 1; }
 
     while(fscanf(fpIn,"%s %s %d",word1,word2,&mode) == 3 ){
-        if (f_prob == 1) 
+        if ((f_prob == 1) || (mode < 1) || (strlen(word1) != strlen (word2)))
             fake_problem(word1, word2, fpOut);
         else{
             i=strlen(word1) - 1;
@@ -91,11 +90,11 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             v = V_num(G[i]);
             st = (int*)malloc(sizeof(int)*v);
             wt = (int*)malloc(sizeof(int)*v);
-            Path_Finder(G[i], word_positions[0], word_positions[1], st, wt);
-            Print_Path (word_positions[0], word_positions[1], st, wt[word_positions[1]], head[i]->array_pal, fpOut); 
+            Path_Finder(G[i], word_positions[0], word_positions[1], st, wt, mode);
+            Print_Path (word_positions[0], word_positions[1], st, wt[word_positions[1]], head[i]->array_pal, fpOut);
+            free (st);
+            free(wt); 
         }
-    free (st);
-    free(wt);
     fprintf(fpOut, "\n");
     }
     

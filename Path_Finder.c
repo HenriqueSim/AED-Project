@@ -41,7 +41,7 @@ elem *new_Idx_Fake (Heap *h, elem *fakeElem)
 
 
 
-void Path_Finder(Graph *G, int s, int e, int st[], int wt[])
+void Path_Finder(Graph *G, int s, int e, int st[], int wt[], int max_cost)
 {
 	int v, w, v_num; 
 	LinkedList *t;
@@ -70,15 +70,16 @@ void Path_Finder(Graph *G, int s, int e, int st[], int wt[])
 	Modify(H, s, (Item)&fakeElem[s]);
 	while ((v != e) && (!isemptyHeap(H))){
 		v = ((elem*)RemoveMax(H))->v;
-		fakeElem = new_Idx_Fake (H, fakeElem);
 		if (wt[v] != maxWT){
 			for (t = (LinkedList*)getAdjList(G,v); t != NULL; t = getNextNodeLinkedList(t)){
-				fakeElem = new_Idx_Fake (H, fakeElem);
-				if (wt[w = v_Node(getItemLinkedList(t))] > P){
-					wt[w] = P;
-					fakeElem[w].weight = P;
-					st[w] = v;
-					Modify(H, fakeElem[w].index, (Item)&fakeElem[w]);
+				if ((wt_Node(getItemLinkedList(t))) <=  max_cost){
+					fakeElem = new_Idx_Fake (H, fakeElem);
+					if (wt[w = v_Node(getItemLinkedList(t))] > P){
+						wt[w] = P;
+						fakeElem[w].weight = P;
+						st[w] = v;
+						Modify(H, fakeElem[w].index, (Item)&fakeElem[w]);
+					}
 				}
 			}
 		}		

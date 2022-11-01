@@ -87,6 +87,8 @@ Graph *verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int la
 	if (last_cost == 0){
 		G = GRAPHinit(n_words);
 	}
+	if (max_cost <= last_cost)
+		return G;
 	for(i=0;i<n_words - 1;i++){
 		for(j=i+1;j<n_words;j++){
 			if (((wt = cost(arr_pal[i], arr_pal[j],wrd_sz)) <= max_cost) && (wt > last_cost)){
