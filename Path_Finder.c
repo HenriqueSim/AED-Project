@@ -18,6 +18,7 @@
 struct _elem{
     int v;
     int weight;
+    int index;
 };
 
 struct _path{
@@ -25,11 +26,24 @@ struct _path{
 };
 
 
+elem *new_Idx_Fake (Heap *h, elem *fakeElem)
+{
+	int num, v, i;
+	num = num_elem(h);
+	for (i = 0; i < num; i++){
+		v = ((elem*)GetIndex(h, i))->v;
+		fakeElem[v].index = i;
+	}
+	return fakeElem;
+
+}
+
+
 
 
 void Path_Finder(Graph *G, int s, int e, int st[], int wt[])
 {
-	int v, w; 
+	int v, w, v_num; 
 	LinkedList *t;
 	elem *fakeElem;
 	Heap *H;
@@ -44,7 +58,8 @@ void Path_Finder(Graph *G, int s, int e, int st[], int wt[])
 
 
 	H = NewHeap(V_num(G), lessPrio);
-	for (v = 0; v < V_num(G); v++){					/*Inicializar os vetores st e wt*/
+	v_num = V_num(G);
+	for (v = 0; v < v_num; v++){					/*Inicializar os vetores st e wt*/
 		st[v] = -1;
 		wt[v] = maxWT;
 		Insert(H, (Item)&fakeElem[v]);
@@ -52,69 +67,51 @@ void Path_Finder(Graph *G, int s, int e, int st[], int wt[])
 
 	wt[s] = 0;
 	fakeElem[s].weight = 0;
-	printf("Made it all the way through num of vertices= %d\n", v);
-	printf("NewValue of weight for index: %d\n",fakeElem[0].weight);
 	Modify(H, s, (Item)&fakeElem[s]);
-	printf("Even got through the first Modify, s= %d\n",s);
-	printf("We want to land in vertice= %d\n", e);
-	while ((!isemptyHeap(H))||(v != e)){
+	while ((v != e) && (!isemptyHeap(H))){
 		v = ((elem*)RemoveMax(H))->v;
-		printf("v = %d\n",v );
+		fakeElem = new_Idx_Fake (H, fakeElem);
 		if (wt[v] != maxWT){
 			for (t = (LinkedList*)getAdjList(G,v); t != NULL; t = getNextNodeLinkedList(t)){
+				fakeElem = new_Idx_Fake (H, fakeElem);
 				if (wt[w = v_Node(getItemLinkedList(t))] > P){
 					wt[w] = P;
 					fakeElem[w].weight = P;
-					Modify(H, w, (Item)&fakeElem[w]);
 					st[w] = v;
+					Modify(H, fakeElem[w].index, (Item)&fakeElem[w]);
 				}
 			}
-		}			
+		}		
 	}
 	FreeHeap(H);
 }
 
-
-void Print_Path(int s, int e, int st[], int wt[], char **arr_pal, FILE *fpOut)
+void print_aux( int i, int s, int st[], char **arr_pal, FILE *fpOut)
 {
-	LinkedList *p, *aux;
+	if (st[i] != s)
+		print_aux(st[i], s, st, arr_pal, fpOut);
+
+	fprintf(fpOut, "%s\n", arr_pal[i] );
+}
+
+
+void Print_Path( int s, int e, int st[], int wt, char **arr_pal, FILE *fpOut)
+{
 	int i;
-	path *E;
 
 	if (st[e] == -1 ){
 		fake_problem(arr_pal[s],arr_pal[e], fpOut);
 	}
-	p = initLinkedList();
-	E = (path*)malloc(sizeof(path));
-	E->num = e;
-	p = insertUnsortedLinkedList(p, (Item)E);
-	i = e;
-	while (st[i] != s){
-		E->num = st[i];
-		p = insertUnsortedLinkedList(p, (Item)E);
-		i = st[i];
+	else{
+		i=e;
+		while (st[i] != -1){
+			i = st[i];
+		}
+			fprintf(fpOut, "%s %d\n", arr_pal[i], wt );
+		i = e;
+		print_aux( i, s, st, arr_pal, fpOut);
 	}
-	i = ((path*)(getItemLinkedList(p)))->num;
-	fprintf(fpOut,"%s %d\n", arr_pal[i], wt[e]);
-	printf("%s %d\n", arr_pal[i], wt[e]);
-	aux = p;
-	while (getNextNodeLinkedList(aux)!= NULL){
-		aux = getNextNodeLinkedList(aux);
-		i = ((path*)(getItemLinkedList(aux)))->num;
-		fprintf(fpOut, "%s\n", arr_pal[i] );
-		printf("%s\n", arr_pal[i]);
-	}
-
-
-	for(aux = p; aux != NULL; p = aux)	/*free the path list*/
-    {
-        aux = getNextNodeLinkedList(aux);; 
-        freeLinkedList(p, free);                 
-    }
-    free(E);
-
-
-
+		
 }
 
 

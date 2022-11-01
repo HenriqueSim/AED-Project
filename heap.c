@@ -48,7 +48,7 @@ struct _heap {
 
 int isemptyHeap(Heap *h)
 {
-  if (h->n_elements == h->size)
+  if (h->n_elements == 0)
     return (1);
   else
     return (0);

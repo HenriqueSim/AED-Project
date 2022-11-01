@@ -35,7 +35,9 @@ int ver_nome_prob (char *nome_prob)
 
 void fake_problem(char *word1,char *word2, FILE *fp)
 {
-    fprintf(fp, "%s %d \n %s\n", word1, -1, word2);
+    printf("%s -1 \n%s\n", word1, word2);
+    fprintf(fp, "%s -1 \n%s\n", word1, word2);
+
     return;
 }
 
@@ -54,7 +56,6 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     int *last_cost;
     int *st,*wt;
     Graph **G;
-    LinkedList *p;
 
     G = (Graph **) malloc(sizeof(Graph*) * 100);
 
@@ -86,17 +87,12 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
                 fake_problem(word1, word2, fpOut);
             mode = mode * mode;
             G[i] = main_Graph(i+1, head[i], mode, last_cost[i], G[i]);
-            p = getAdjList(G[i],1255);
-            for(int v=0;v<10;v++){
-                printf("Vertice:  %d\n",v_Node(getItemLinkedList(p)));
-                p = getNextNodeLinkedList(p);
-            }
             last_cost[i] = mode;
             v = V_num(G[i]);
             st = (int*)malloc(sizeof(int)*v);
             wt = (int*)malloc(sizeof(int)*v);
             Path_Finder(G[i], word_positions[0], word_positions[1], st, wt);
-            Print_Path (word_positions[0], word_positions[1], st, wt, head[i]->array_pal, fpOut); 
+            Print_Path (word_positions[0], word_positions[1], st, wt[word_positions[1]], head[i]->array_pal, fpOut); 
         }
     free (st);
     free(wt);
