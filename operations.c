@@ -40,6 +40,13 @@ void fake_problem(char *word1,char *word2, FILE *fp)
     return;
 }
 
+void O_problem(char *word1,char *word2, FILE *fp)
+{
+    fprintf(fp, "%s 0 \n%s\n", word1, word2);
+
+    return;
+}
+
 static int cmpstringp(const void *p1, const void *p2)
 {
            return strcmp(* (char * const *) p1, * (char * const *) p2);
@@ -73,6 +80,8 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     while(fscanf(fpIn,"%s %s %d",word1,word2,&mode) == 3 ){
         if ((f_prob == 1) || (mode < 1) || (strlen(word1) != strlen (word2)))
             fake_problem(word1, word2, fpOut);
+        if (strcmp(word1,word2) == 0)
+            O_problem(word1, word2, fpOut);
         else{
             i=strlen(word1) - 1;
             if (last_cost[i] == -1){                //Se ainda não foi ordenado temos de ordenar
@@ -99,9 +108,10 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     }
     
     for(i=0;i<100;i++){
-        if(last_cost[i] > 0)
+        if(last_cost[i] >= 0)
             GRAPHfree(G[i]);
     }
+    free (G);
     free (last_cost);
 return;
 }

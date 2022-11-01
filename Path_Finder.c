@@ -85,6 +85,7 @@ void Path_Finder(Graph *G, int s, int e, int st[], int wt[], int max_cost)
 		}		
 	}
 	FreeHeap(H);
+	free (fakeElem);
 }
 
 void print_aux( int i, int s, int st[], char **arr_pal, FILE *fpOut)

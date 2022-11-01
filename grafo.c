@@ -75,6 +75,7 @@ void GRAPHfree(Graph *G)
 	V = G->V;
 	for (v = 0; v < V; v++)
 		freeLinkedList(G->adj[v], free);
+	free(G->adj);
 	free (G);
 
 }
