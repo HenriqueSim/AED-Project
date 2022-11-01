@@ -38,13 +38,9 @@ Item GetIndex(Heap * h, int index);
 
 void CleanHeap(Heap * h);
 
-int VerifyHeap(Heap * h);
-
-void HeapSort(Heap * h);
-
-void Heapify(Heap * h);
-
 int isemptyHeap(Heap *h);
+
+int num_elem(Heap *h);
 
 
 #endif

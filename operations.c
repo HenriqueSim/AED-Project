@@ -54,6 +54,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     int *last_cost;
     int *st,*wt;
     Graph **G;
+    LinkedList *p;
 
     G = (Graph **) malloc(sizeof(Graph*) * 100);
 
@@ -84,9 +85,14 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             if ((word_positions[0] == -1 )||( word_positions[1] == -1))
                 fake_problem(word1, word2, fpOut);
             mode = mode * mode;
-            main_Graph(i+1, head[i], mode, last_cost[i], G[i]);
+            G[i] = main_Graph(i+1, head[i], mode, last_cost[i], G[i]);
+            p = getAdjList(G[i],1255);
+            for(int v=0;v<10;v++){
+                printf("Vertice:  %d\n",v_Node(getItemLinkedList(p)));
+                p = getNextNodeLinkedList(p);
+            }
             last_cost[i] = mode;
-            v = G[i]->V;
+            v = V_num(G[i]);
             st = (int*)malloc(sizeof(int)*v);
             wt = (int*)malloc(sizeof(int)*v);
             Path_Finder(G[i], word_positions[0], word_positions[1], st, wt);

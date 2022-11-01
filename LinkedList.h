@@ -46,6 +46,8 @@
 
 /* Header file for the definition of the Item type */
 #include "Item.h"
+#include "grafo.h"
+
 
 /*
  *  Data type: LinkedList

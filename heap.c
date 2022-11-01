@@ -48,10 +48,15 @@ struct _heap {
 
 int isemptyHeap(Heap *h)
 {
-  if (h->elem == h->size)
-    return(1);
+  if (h->n_elements == h->size)
+    return (1);
   else
     return (0);
+}
+
+int num_elem(Heap *h)
+{
+  return h->n_elements;
 }
 
 
@@ -135,7 +140,7 @@ void FixDown(Heap * h, int k)
  *
  *****************************************************************************/
 
-Heap *NewHeap(int size, int (*less) (Item, Item), void (*print) (Item))
+Heap *NewHeap(int size, int (*less) (Item, Item))
 {
   Heap *h;
 
@@ -174,7 +179,7 @@ void FreeHeap(Heap *h)
   /****************************************************
    * Insert code here
    ****************************************************/
-   int i;
+   /*int i; */
 
    /*for (i = 0; i < h->n_elements; i++)
       free(h->heapdata[i]); */
@@ -259,13 +264,11 @@ void Modify(Heap * h, int index, Item newvalue)
   /* Compares new value  with the value of the element to substitute */
   if ((h->less) (newvalue, h->heapdata[index])) {
     /* If smaller, reconstruct heap with function FixDown */
-   /* free(h->heapdata[index]); */
     h->heapdata[index] = newvalue;
     FixDown(h, index);
   }
   else {
     /* If greater, reconstruct heap using the function FixUp */
-   /* free(h->heapdata[index]); */
     h->heapdata[index] = newvalue;
     FixUp(h, index);
   }
@@ -295,7 +298,6 @@ Item RemoveMax(Heap * h)
     t = (h->heapdata)[0];
     (h->heapdata)[0] = (h->heapdata)[h->n_elements - 1];
     (h->heapdata)[h->n_elements - 1] = t;
-    /*free(h->heapdata[h->n_elements - 1]);*/
     h->n_elements--;
     FixDown(h, 0);
     return t;
@@ -357,31 +359,6 @@ void CleanHeap(Heap * h)
 }
 
 /******************************************************************************
- * VerifyHeap()
- *
- * Arguments: Heap
- * Returns: int (1 if it is an heap; 0 otherwise)
- * Side-Effects: None
- *
- * Description: verifies if the argument satisfies the heap condition
- *
- *****************************************************************************/
-
-int VerifyHeap(Heap * h)
-{
-  /****************************************************
-   * Insert VerifyHeap code here
-   ****************************************************/
-   int status = 1, i;
-
-   for (i = h->n_elements-1; i > 0; i--)
-      if ( (h->less)(h->heapdata[(i-1)/2],h->heapdata[i]) )
-         return 0;
-
-   return status;
-}
-
-/******************************************************************************
  * HeapSort()
  *
  * Arguments: Heap
@@ -391,57 +368,3 @@ int VerifyHeap(Heap * h)
  * Description: sorts an heap using the heapsort algorithm
  *
  *****************************************************************************/
-
-void HeapSort(Heap * h)
-{
-
-  /****************************************************
-   * Insert Sort code here
-   ****************************************************/
-   int n_elem = h->n_elements;
-   int top = n_elem-1;
-   Item aux;
-
-   Heapify(h);
-
-   while( top > 0 ) {
-      aux = (h->heapdata)[0];
-      (h->heapdata)[0] = (h->heapdata)[top];
-      (h->heapdata)[top] = aux;
-
-      h->n_elements --;
-      FixDown(h,0);
-      top --;
-   }
-
-   h->n_elements = n_elem;
-   PrintHeap(h);
-
-   return;
-}
-
-/******************************************************************************
- * Heapify()
- *
- * Arguments: Heap
- * Returns: void
- * Side-Effects:
- *
- * Description: forces the argument to be an heap
- *
- *****************************************************************************/
-
-void Heapify(Heap * h)
-{
-
-  /****************************************************
-   * Insert Heapify code here
-   ****************************************************/
-   int i;
-
-   for (i = h->n_elements/2-1; i >= 0; i--)
-      FixDown(h, i);
-
-
-   return;
-}

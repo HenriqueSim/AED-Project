@@ -24,6 +24,7 @@
 #include<stdlib.h>
 
 #include"LinkedList.h"
+#include "grafo.h"
 
 /*
  *  Data Type: LinkedListStruct
