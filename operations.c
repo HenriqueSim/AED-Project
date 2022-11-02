@@ -109,22 +109,24 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             word_positions[1] = belong_dict(head[i]->array_pal, word2, 0, head[i]->n_palavras -1);
             if ((word_positions[0] == -1 )||( word_positions[1] == -1))
                 fake_problem(word1, word2, fpOut);
-            mode = mode * mode;
-            md = cost(word1,word2,i+1,mode);
-            if (mode > md)
-                mode = md;
-            else 
-                mode = mode;
+            else{
+                mode = mode * mode;
+                md = cost(word1,word2,i+1,mode);
+                if (mode > md)
+                    mode = md;
+                else 
+                    mode = mode;
 
-            G[i] = main_Graph(i+1, head[i], mode, last_cost[i], G[i]);
-            last_cost[i] = mode;
-            v = V_num(G[i]);
-            st = (int*)malloc(sizeof(int)*v);
-            wt = (int*)malloc(sizeof(int)*v);
-            Path_Finder(G[i], word_positions[0], word_positions[1], st, wt, mode);
-            Print_Path (word_positions[0], word_positions[1], st, wt[word_positions[1]], head[i]->array_pal, fpOut);
-            free (st);
-            free(wt); 
+                G[i] = main_Graph(i+1, head[i], mode, last_cost[i], G[i]);
+                last_cost[i] = mode;
+                v = V_num(G[i]);
+                st = (int*)malloc(sizeof(int)*v);
+                wt = (int*)malloc(sizeof(int)*v);
+                Path_Finder(G[i], word_positions[0], word_positions[1], st, wt, mode);
+                Print_Path (word_positions[0], word_positions[1], st, wt[word_positions[1]], head[i]->array_pal, fpOut);
+                free (st);
+                free(wt);
+            }
         }
     fprintf(fpOut, "\n");
     }
