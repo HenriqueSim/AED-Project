@@ -27,7 +27,8 @@
 /* A heap is represented by a structure: */
 struct _heap {
   int (*less) (Item, Item);     /* Surprise! this field is a function pointer
-                                 * to elements in the heap. */
+                                * to elements in the heap. */
+  void (*swap) (Item*, Item*, int, int);
   int n_elements;               /* # elements in heap */
   int size;                     /* max size of the heap. */
   Item *heapdata;               /* An array of Items. */
@@ -74,12 +75,13 @@ int num_elem(Heap *h)
 
 void FixUp(Heap * h, int k)
 {
-  Item t;
+  //Item t;
   while ((k > 0) && (h->less) ((h->heapdata)[(k - 1) / 2], (h->heapdata)[k])) {
 
-    t = (h->heapdata)[k];
+    (h->swap)(&((h->heapdata)[k]) , &((h->heapdata)[(k-1)/2]), k, ((k-1)/2));
+    /* t = (h->heapdata)[k];
     (h->heapdata)[k] = (h->heapdata)[(k - 1) / 2];
-    (h->heapdata)[(k - 1) / 2] = t;
+    (h->heapdata)[(k - 1) / 2] = t; */
 
     k = (k - 1) / 2;
   }
@@ -103,7 +105,7 @@ void FixUp(Heap * h, int k)
 void FixDown(Heap * h, int k)
 {
   int j;                    //indice de nó descendente (Child)
-  Item t;
+  //Item t;
 
   while ((2 * k + 1) < h->n_elements) {
     j = 2 * k + 1;
@@ -117,10 +119,11 @@ void FixDown(Heap * h, int k)
 
     /* the 2 elements are not correctly sorted, it is
        necessary to exchange them */
-    t = (h->heapdata)[k];
+    (h->swap)(&((h->heapdata)[k]) , &((h->heapdata)[j]), k, j);
+   /* t = (h->heapdata)[k];
     (h->heapdata)[k] = (h->heapdata)[j];
-    (h->heapdata)[j] = t;
-    k = j;
+    (h->heapdata)[j] = t; */
+    k = j; 
 
   }
 
@@ -140,7 +143,7 @@ void FixDown(Heap * h, int k)
  *
  *****************************************************************************/
 
-Heap *NewHeap(int size, int (*less) (Item, Item))
+Heap *NewHeap(int size, int (*less) (Item, Item), void (*swap)(Item*,Item*,int,int))
 {
   Heap *h;
 
@@ -152,6 +155,7 @@ Heap *NewHeap(int size, int (*less) (Item, Item))
 
   h->n_elements = 0;
   h->less = less;
+  h->swap = swap;
   h->size = size;
   h->heapdata = (Item *) malloc(size * sizeof(Item));
   if (h->heapdata == ((Item *) NULL)) {
@@ -258,7 +262,7 @@ int Direct_Insert(Heap * h, Item element)
 void Modify(Heap * h, int index, Item newvalue)
 {
   if (index > h->n_elements - 1) {
-    printf("Index out of range (index = %d) !\n", index);
+    //printf("Index out of range (index = %d) !\n", index);
     return;
   }
   /* Compares new value  with the value of the element to substitute */
@@ -295,9 +299,10 @@ Item RemoveMax(Heap * h)
   Item t;
 
   if (h->n_elements > 0) {
+    //(h->swap)(&((h->heapdata)[0]) , &((h->heapdata)[h->n_elements - 1]), 0, (h->n_elements - 1));
     t = (h->heapdata)[0];
     (h->heapdata)[0] = (h->heapdata)[h->n_elements - 1];
-    (h->heapdata)[h->n_elements - 1] = t;
+    (h->heapdata)[h->n_elements - 1] = t; 
     h->n_elements--;
     FixDown(h, 0);
     return t;

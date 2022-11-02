@@ -40,6 +40,22 @@ void fake_problem(char *word1,char *word2, FILE *fp)
     return;
 }
 
+/*void zen_problem(t_header *head, int word_positions[], int mode, FILE *fpOut)
+{
+    int v;
+    int *st,*wt;
+    v = head->n_palavras;
+    st = (int*)malloc(sizeof(int)*v);
+    wt = (int*)malloc(sizeof(int)*v);
+    Path_Finder_Dict(head, word_positions[0], word_positions[1], st, wt, mode);
+    Print_Path (word_positions[0], word_positions[1], st, wt[word_positions[1]], head->array_pal, fpOut);
+    free (st);
+    free(wt);
+
+    return;
+}
+ */
+
 void O_problem(char *word1,char *word2, FILE *fp)
 {
     fprintf(fp, "%s 0 \n%s\n", word1, word2);
@@ -58,7 +74,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
 {   
     
     char word1[100], word2[100];
-    int mode=0, i=0, word_positions[2], f_prob = 0,v;
+    int mode=0, i=0, word_positions[2], f_prob = 0, v, md;
     int *last_cost;
     int *st,*wt;
     Graph **G;
@@ -80,7 +96,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     while(fscanf(fpIn,"%s %s %d",word1,word2,&mode) == 3 ){
         if ((f_prob == 1) || (mode < 1) || (strlen(word1) != strlen (word2)))
             fake_problem(word1, word2, fpOut);
-        if (strcmp(word1,word2) == 0)
+        else if (strcmp(word1,word2) == 0)
             O_problem(word1, word2, fpOut);
         else{
             i=strlen(word1) - 1;
@@ -93,7 +109,12 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             word_positions[1] = belong_dict(head[i]->array_pal, word2, 0, head[i]->n_palavras -1);
             if ((word_positions[0] == -1 )||( word_positions[1] == -1))
                 fake_problem(word1, word2, fpOut);
-            mode = mode * mode;
+            md = cost(word1,word2,i+1);
+            if ((mode*mode) > md)
+                mode = md;
+            else 
+                mode = mode * mode;
+
             G[i] = main_Graph(i+1, head[i], mode, last_cost[i], G[i]);
             last_cost[i] = mode;
             v = V_num(G[i]);

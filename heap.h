@@ -22,7 +22,7 @@
 
 typedef struct _heap Heap;
 
-Heap *NewHeap(int tamanho, int (*less) (Item, Item));
+Heap *NewHeap(int tamanho, int (*less) (Item, Item), void (*swap)(Item*,Item*,int,int));
 
 void FreeHeap(Heap * h);
 
