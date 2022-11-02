@@ -23,10 +23,12 @@ struct _Node{
 
 
 
-int cost(char *word1,char *word2, int wrd_sz)
+int cost(char *word1,char *word2, int wrd_sz, int max_cost)
 {
 	int count=0;
 	for(int i=0; i<wrd_sz; i++){
+		if ((count*count) > max_cost)
+			return count*count;
 		if(word1[i] != word2[i])
 			count ++;
 	}
@@ -65,8 +67,6 @@ Graph *GRAPHinit(int V)
 void GRAPHinsertE(Graph *G, Node *n1, Node *n2)
 {
 	int v1 = n1->v, v2 = n2->v;
-	//if (v1 == 1476)
-		//printf("We still got here\n" );
 	G->adj[v1] = insertUnsortedLinkedList(G->adj[v1], (Item)n2);
 	G->adj[v2] = insertUnsortedLinkedList(G->adj[v2], (Item)n1);
 }
@@ -94,7 +94,7 @@ Graph *verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int la
 		return G;
 	for(i=0;i<n_words - 1;i++){
 		for(j=i+1;j<n_words;j++){
-			wt = cost(arr_pal[i], arr_pal[j],wrd_sz);
+			wt = cost(arr_pal[i], arr_pal[j],wrd_sz,max_cost);
 			if (((wt) <= max_cost) && (wt > last_cost)){
 				n1 = (Node*)malloc(sizeof(Node));
 				n2 = (Node*)malloc(sizeof(Node));
@@ -126,10 +126,3 @@ void *getAdjList(Graph *G, int idx)
 
 
 
-
-
-
-
-
-
-/*Searching in Graph*/

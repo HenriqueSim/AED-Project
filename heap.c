@@ -299,10 +299,10 @@ Item RemoveMax(Heap * h)
   Item t;
 
   if (h->n_elements > 0) {
-    //(h->swap)(&((h->heapdata)[0]) , &((h->heapdata)[h->n_elements - 1]), 0, (h->n_elements - 1));
     t = (h->heapdata)[0];
-    (h->heapdata)[0] = (h->heapdata)[h->n_elements - 1];
-    (h->heapdata)[h->n_elements - 1] = t; 
+    (h->swap)(&((h->heapdata)[0]) , &((h->heapdata)[h->n_elements - 1]), 0, (h->n_elements - 1));
+    /*(h->heapdata)[0] = (h->heapdata)[h->n_elements - 1];
+    (h->heapdata)[h->n_elements - 1] = t; */
     h->n_elements--;
     FixDown(h, 0);
     return t;

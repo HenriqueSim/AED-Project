@@ -13,7 +13,6 @@
 #include "Item.h"
 
 #define P (wt[v] + wt_Node(getItemLinkedList(t)))
-#define P2 (wt[v] + cost (head->array_pal[v],head->array_pal[i]))
 #define maxWT 100000000
 
 struct _elem{
@@ -66,8 +65,6 @@ void Path_Finder(Graph *G, int s, int e, int st[], int wt[], int max_cost)
 			for (t = (LinkedList*)getAdjList(G,v); t != NULL; t = getNextNodeLinkedList(t)){
 				if ((wt_Node(getItemLinkedList(t))) <=  max_cost){
 					if (wt[w = v_Node(getItemLinkedList(t))] > P){
-						//printf("w = %d\n",w );
-						//printf("index = %d\n", fakeElem[w].index);
 						wt[w] = P;
 						fakeElem[w].weight = P;
 						st[w] = v;

@@ -109,11 +109,12 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             word_positions[1] = belong_dict(head[i]->array_pal, word2, 0, head[i]->n_palavras -1);
             if ((word_positions[0] == -1 )||( word_positions[1] == -1))
                 fake_problem(word1, word2, fpOut);
-            md = cost(word1,word2,i+1);
-            if ((mode*mode) > md)
+            mode = mode * mode;
+            md = cost(word1,word2,i+1,mode);
+            if (mode > md)
                 mode = md;
             else 
-                mode = mode * mode;
+                mode = mode;
 
             G[i] = main_Graph(i+1, head[i], mode, last_cost[i], G[i]);
             last_cost[i] = mode;
