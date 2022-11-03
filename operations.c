@@ -96,8 +96,6 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     while(fscanf(fpIn,"%s %s %d",word1,word2,&mode) == 3 ){
         if ((f_prob == 1) || (mode < 1) || (strlen(word1) != strlen (word2)))
             fake_problem(word1, word2, fpOut);
-        else if (strcmp(word1,word2) == 0)
-            O_problem(word1, word2, fpOut);
         else{
             i=strlen(word1) - 1;
             if (last_cost[i] == -1){                //Se ainda não foi ordenado temos de ordenar
@@ -109,6 +107,8 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
             word_positions[1] = belong_dict(head[i]->array_pal, word2, 0, head[i]->n_palavras -1);
             if ((word_positions[0] == -1 )||( word_positions[1] == -1))
                 fake_problem(word1, word2, fpOut);
+            else if (strcmp(word1,word2) == 0)
+                O_problem(word1, word2, fpOut);
             else{
                 mode = mode * mode;
                 md = cost(word1,word2,i+1,mode);
@@ -132,7 +132,7 @@ void main_operations(FILE *fpIn, FILE *fpOut, t_header **head)
     }
     
     for(i=0;i<100;i++){
-        if(last_cost[i] >= 0)
+        if(last_cost[i] > 0)
             GRAPHfree(G[i]);
     }
     free (G);
