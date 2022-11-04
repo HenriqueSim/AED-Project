@@ -23,16 +23,16 @@ struct _Node{
 
 
 
-int cost(char *word1,char *word2, int wrd_sz, int max_cost)
-{
+int cost(char *word1,char *word2, int wrd_sz, int max_cost)			//returning the number of different letters between 2 words
+{																	// in an adaptative way (only counts until the max size)
 	int count=0;
 	for(int i=0; i<wrd_sz; i++){
-		if ((count*count) > max_cost)
-			return count*count;
 		if(word1[i] != word2[i])
 			count ++;
+		if (count > max_cost)
+			return count;
 	}
-	return count*count;
+	return count;
 }
 
 int V_num(Graph *G)
@@ -83,25 +83,23 @@ void GRAPHfree(Graph *G)
 }
 
 
-Graph *verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int last_cost, Graph *G)
+Graph *verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, Graph *G)
 {
 	Node *n1, *n2;
 	int i,j,wt;
-	if (last_cost == 0){
-		G = GRAPHinit(n_words);
-	}
-	if (max_cost <= last_cost)
-		return G;
+	
+	G = GRAPHinit(n_words);
+	
 	for(i=0;i<n_words - 1;i++){
 		for(j=i+1;j<n_words;j++){
 			wt = cost(arr_pal[i], arr_pal[j],wrd_sz,max_cost);
-			if (((wt) <= max_cost) && (wt > last_cost)){
+			if (wt <= max_cost){
 				n1 = (Node*)malloc(sizeof(Node));
 				n2 = (Node*)malloc(sizeof(Node));
 				n1->v = i;
 				n2->v = j;
-				n1->wt = wt;
-				n2->wt = wt;
+				n1->wt = wt * wt;
+				n2->wt = wt * wt;
 				GRAPHinsertE(G, n1, n2);
 			}
 		}
@@ -113,9 +111,9 @@ Graph *verCreation(int n_words, int max_cost, int wrd_sz, char **arr_pal, int la
 
 /*Creating Graph*/
 
-Graph *main_Graph(int wrd_sz,  t_header *arr_head, int max_cost, int last_cost, Graph *G)
+Graph *main_Graph(int wrd_sz,  t_header *arr_head, int max_cost, Graph *G)
 {
-	G = verCreation(arr_head->n_palavras, max_cost, wrd_sz, arr_head->array_pal, last_cost, G);
+	G = verCreation(arr_head->n_palavras, max_cost, wrd_sz, arr_head->array_pal, G);
 	return G;
 } 
 

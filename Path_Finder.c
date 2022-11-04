@@ -56,8 +56,6 @@ void Path_Finder(Graph *G, int s, int e, int st[], int wt[], int max_cost)
 	wt[s] = 0;
 	fakeElem[s].weight = 0;
 	Modify(H, s, (Item)&fakeElem[s]);
-	//printf("Starting in vertice: %d\n",s );
-	//printf("Ending in vertice: %d\n",e );
 	while ((v != e) && (!isemptyHeap(H))){
 		v = ((elem*)RemoveMax(H))->v;
 		//printf ("v = %d\n",v);
